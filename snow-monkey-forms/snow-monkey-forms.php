@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin name: Snow Monkey Forms
- * Version: 13.0.3
+ * Version: 13.0.4
  * Description: The Snow Monkey Forms is a mail form plugin for the block editor.
  * Author: inc2734
  * Author URI: https://2inc.org
@@ -782,11 +782,11 @@ class Bootstrap {
 	}
 
 	/**
-	 * Empty the Save directory.
+	 * Remove expired uploads.
 	 */
 	public function _do_empty_save_dir() {
 		try {
-			Directory::do_empty( Directory::get() );
+			Directory::cleanup_expired_files();
 		} catch ( \Exception $e ) {
 			error_log( $e->getMessage() );
 		}
@@ -812,10 +812,7 @@ function snow_monkey_forms_uninstall() {
 	}
 
 	try {
-		$base_direcotry = Directory::get();
-
-		Directory::do_empty( $base_direcotry, true );
-		Directory::remove( $base_direcotry );
+		Directory::remove_upload_dir();
 	} catch ( \Exception $e ) {
 		error_log( $e->getMessage() );
 	}
